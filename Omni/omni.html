@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Omnipresence</title>
 
-  <!-- Google Fonts -->
+  
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
@@ -22,7 +22,7 @@
       line-height: 1.6;
     }
 
-    /* ===== NAVBAR ===== */
+    
     header {
       background: #14181c;
       border-bottom: 1px solid #2c3440;
@@ -53,7 +53,7 @@
       color: #ffffff;
     }
 
-    /* ===== HERO ===== */
+    
     .hero {
       padding: 60px 48px 30px;
       max-width: 1200px;
@@ -73,7 +73,7 @@
       max-width: 600px;
     }
 
-    /* ===== SECTION TITLE ===== */
+    
     .section-title {
       margin: 40px 48px 20px;
       font-size: 18px;
@@ -81,7 +81,7 @@
       color: #ffffff;
     }
 
-    /* ===== MOVIE GRID ===== */
+    
     .grid {
       max-width: 1200px;
       margin: auto;
@@ -129,7 +129,7 @@
       color: #9ab;
     }
 
-    /* ===== FOOTER ===== */
+  
     footer {
       border-top: 1px solid #2c3440;
       margin-top: 60px;
@@ -139,7 +139,7 @@
       color: #7f8c99;
     }
 
-    /* ===== RESPONSIVE ===== */
+    
     @media (max-width: 600px) {
       header {
         padding: 14px 20px;
@@ -155,6 +155,8 @@
   </style>
 </head>
 <body>
+
+ 
 
   <header>
     <div class="logo">OMNIPRESENCE</div>
@@ -214,10 +216,157 @@
       </div>
     </div>
   </section>
-
   <footer>
-    © 2025 Omnipresence · Inspired by Letterboxd
-  </footer>
+  © 2025 Omnipresence · Inspired by Letterboxd
+</footer>
+
+  <script>
+let totalClicks = 0;
+let watchlistCount = 0;
+
+const footer = document.querySelector("footer");
+const cards = document.querySelectorAll(".card");
+
+cards.forEach(function(card) {
+
+    const info = card.querySelector(".info");
+
+    
+    const rating = document.createElement("p");
+    rating.textContent = "⭐ Rating: Not Rated";
+    rating.style.fontSize = "12px";
+    rating.style.color = "#ffd700";
+    rating.style.marginTop = "8px";
+    rating.style.fontWeight = "600";
+
+    
+    const watchBtn = document.createElement("button");
+    watchBtn.textContent = "➕ Watchlist";
+    watchBtn.style.marginTop = "8px";
+    watchBtn.style.padding = "6px 10px";
+    watchBtn.style.border = "none";
+    watchBtn.style.borderRadius = "5px";
+    watchBtn.style.backgroundColor = "#00e054";
+    watchBtn.style.color = "#14181c";
+    watchBtn.style.fontWeight = "600";
+    watchBtn.style.cursor = "pointer";
+
+    
+    const rateBtn = document.createElement("button");
+    rateBtn.textContent = "⭐ Rate";
+    rateBtn.style.marginLeft = "5px";
+    rateBtn.style.padding = "6px 10px";
+    rateBtn.style.border = "none";
+    rateBtn.style.borderRadius = "5px";
+    rateBtn.style.backgroundColor = "#2c3440";
+    rateBtn.style.color = "white";
+    rateBtn.style.cursor = "pointer";
+
+    info.appendChild(rating);
+    info.appendChild(watchBtn);
+    info.appendChild(rateBtn);
+
+    card.dataset.clicks = 0;
+
+    
+    watchBtn.addEventListener("mouseenter", function() {
+        watchBtn.style.opacity = "0.8";
+    });
+
+    watchBtn.addEventListener("mouseleave", function() {
+        watchBtn.style.opacity = "1";
+    });
+
+    rateBtn.addEventListener("mouseenter", function() {
+        rateBtn.style.opacity = "0.8";
+    });
+
+    rateBtn.addEventListener("mouseleave", function() {
+        rateBtn.style.opacity = "1";
+    });
+
+    
+    card.addEventListener("click", function(e) {
+
+        if (e.target.tagName === "BUTTON") return;
+
+        totalClicks++;
+
+        card.dataset.clicks =
+        Number(card.dataset.clicks) + 1;
+
+        
+        cards.forEach(function(c) {
+            c.style.border = "none";
+        });
+
+        
+        card.style.border = "2px solid #00e054";
+
+        let mostPopular = "";
+        let maxClicks = 0;
+
+        cards.forEach(function(movie) {
+
+            if (Number(movie.dataset.clicks) > maxClicks) {
+                maxClicks = Number(movie.dataset.clicks);
+                mostPopular =
+                movie.querySelector("h3").textContent;
+            }
+
+        });
+
+        footer.innerHTML =
+        `
+        🎬 Total Clicks: ${totalClicks}
+        <br>
+        📌 Watchlist: ${watchlistCount}
+        <br>
+        🔥 Trending: ${mostPopular}
+        `;
+    });
+
+    
+    watchBtn.addEventListener("click", function(e) {
+
+        e.stopPropagation();
+
+        if (watchBtn.textContent === "➕ Watchlist") {
+
+            watchBtn.textContent = "✔ Added";
+            watchBtn.style.backgroundColor = "#28a745";
+            watchlistCount++;
+
+        } else {
+
+            watchBtn.textContent = "➕ Watchlist";
+            watchBtn.style.backgroundColor = "#00e054";
+            watchlistCount--;
+        }
+
+        footer.innerHTML =
+        `
+        🎬 Total Clicks: ${totalClicks}
+        <br>
+        📌 Watchlist: ${watchlistCount}
+        `;
+    });
+
+    
+    rateBtn.addEventListener("click", function(e) {
+
+        e.stopPropagation();
+
+        const stars =
+        Math.floor(Math.random() * 5) + 1;
+
+        rating.textContent =
+        "⭐ Rating: " + "★".repeat(stars);
+    });
+
+});
+</script>
+</body>
 
 </body>
 </html>
